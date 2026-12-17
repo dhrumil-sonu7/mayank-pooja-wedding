@@ -29,9 +29,9 @@ const uploadedVideos = import.meta.glob('../../assets/videos/*.{mp4,webm,mov}', 
 
 function resolveDayVideo(dayId) {
   const matchMap = {
-    'day-1': ['day1-mehendi', 'day1_mehendi', 'day1', 'mehendi', 'mehndi'],
-    'day-2': ['day2-haldi', 'day2_haldi', 'day2', 'haldi'],
-    'day-3': ['day3-wedding', 'day3_wedding', 'day3', 'wedding', 'shubh-vivah'],
+    'day-1': ['day1-haldi', 'day1_haldi', 'haldi'],
+    'day-2': ['day2-wedding', 'day2_wedding', 'wedding', 'shubh-vivah'],
+    'day-3': ['day3-reception', 'day3_reception', 'reception'],
   };
   const keys = matchMap[dayId] || [];
   for (const [path, url] of Object.entries(uploadedVideos)) {
@@ -46,40 +46,40 @@ function resolveDayVideo(dayId) {
 
 const DAY_THEMES = {
   'day-1': {
-    headerBg: 'from-[#164234] via-[#1E5643] to-[#13382C]',
-    badgeClass: 'bg-[#164234]/10 text-[#164234] border-[#1E5643]/35',
-    cardSurface: 'bg-[#FFFDF8] bg-card-silk',
-    accentIconBg: 'bg-[#164234]/10 text-[#164234] border-[#1E5643]/40',
-    timePill: 'bg-[#164234] text-[#FAF4E8]',
-    primaryBtn: 'bg-[#164234] hover:bg-[#1E5643] border-[#164234]',
-    chapterLabel: 'Chapter I · Mehendi & Vivah Khel',
-    videoFileHint: 'day1-mehendi.mp4',
-    videoTitle: 'Mehendi & Vivah Khel Highlight Reel',
-    videoBg: 'from-[#13382C] via-[#1E5643] to-[#0E2920]',
-  },
-  'day-2': {
     headerBg: 'from-[#9A4209] via-[#C25B0C] to-[#8C3906]',
     badgeClass: 'bg-[#B45309]/10 text-[#9A3412] border-[#D97706]/40',
     cardSurface: 'bg-[#FFFDF8] bg-card-silk',
     accentIconBg: 'bg-[#B45309]/10 text-[#9A3412] border-[#D97706]/45',
     timePill: 'bg-[#9A3412] text-[#FAF4E8]',
     primaryBtn: 'bg-[#9A3412] hover:bg-[#B45309] border-[#9A3412]',
-    chapterLabel: 'Chapter II · Sacred Rituals & Haldi',
-    videoFileHint: 'day2-haldi.mp4',
+    chapterLabel: 'Chapter I · Sacred Rituals & Haldi',
+    videoFileHint: 'day1-haldi.mp4',
     videoTitle: 'Haldi Carnival & Manglik Highlight Reel',
     videoBg: 'from-[#8C3906] via-[#B45309] to-[#6D2B04]',
   },
-  'day-3': {
+  'day-2': {
     headerBg: 'from-[#4A0D18] via-[#7A162A] to-[#3B0812]',
     badgeClass: 'bg-[#7A162A]/10 text-[#7A162A] border-[#C89B3C]/50',
     cardSurface: 'bg-[#FFFDF8] bg-card-silk',
     accentIconBg: 'bg-[#7A162A]/10 text-[#7A162A] border-[#C89B3C]/60',
     timePill: 'bg-[#5C1020] text-[#FAF4E8]',
     primaryBtn: 'bg-[#5C1020] hover:bg-[#7A162A] border-[#5C1020]',
-    chapterLabel: 'Chapter III · Grand Finale · Shubh Vivah',
-    videoFileHint: 'day3-wedding.mp4',
+    chapterLabel: 'Chapter II · Shubh Vivah',
+    videoFileHint: 'day2-wedding.mp4',
     videoTitle: 'Shubh Vivah & Hast Melap Highlight Reel',
     videoBg: 'from-[#3B0812] via-[#661224] to-[#26040B]',
+  },
+  'day-3': {
+    headerBg: 'from-[#164234] via-[#1E5643] to-[#13382C]',
+    badgeClass: 'bg-[#164234]/10 text-[#164234] border-[#1E5643]/35',
+    cardSurface: 'bg-[#FFFDF8] bg-card-silk',
+    accentIconBg: 'bg-[#164234]/10 text-[#164234] border-[#1E5643]/40',
+    timePill: 'bg-[#164234] text-[#FAF4E8]',
+    primaryBtn: 'bg-[#164234] hover:bg-[#1E5643] border-[#164234]',
+    chapterLabel: 'Chapter III · Grand Finale · Wedding Reception',
+    videoFileHint: 'day3-reception.mp4',
+    videoTitle: 'Wedding Reception Highlight Reel',
+    videoBg: 'from-[#13382C] via-[#1E5643] to-[#0E2920]',
   },
 };
 

@@ -317,7 +317,7 @@ export default function CurtainWelcomeOverlay({ guest, onComplete }) {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Personalized Wedding Welcome"
+      aria-label="Wedding Welcome"
       initial={{ opacity: 1 }}
       animate={{ opacity: exiting ? 0 : 1 }}
       transition={{ duration: 0.7, ease: 'easeInOut' }}

@@ -77,7 +77,7 @@ function resolveInitialState() {
     guest: null,
     phase: 'gate',
     initialCode: normalized,
-    initialError: `Invite code "${normalized}" was not recognized. Please enter a valid lowercase code.`,
+    initialError: `Invite code "${normalized}" was not recognized. Please enter the invite code "mayank".`,
     isHostVault: false,
   };
 }

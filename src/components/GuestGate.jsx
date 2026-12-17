@@ -283,7 +283,7 @@ export default function GuestGate({ initialCode = '', initialError = '', onPrepa
                     : 'font-serif-royal text-2xl sm:text-3xl font-bold tracking-wide'
                   }`}
               >
-                {t.gate.brideShort}
+                {t.gate.groomShort}
               </span>
               <span
                 aria-hidden="true"
@@ -307,7 +307,7 @@ export default function GuestGate({ initialCode = '', initialError = '', onPrepa
                     : 'font-serif-royal text-2xl sm:text-3xl font-bold tracking-wide'
                   }`}
               >
-                {t.gate.groomShort}
+                {t.gate.brideShort}
               </span>
             </h1>
             <p className="mt-1.5 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-[#9E7322]">
@@ -322,6 +322,12 @@ export default function GuestGate({ initialCode = '', initialError = '', onPrepa
                 >
                   {t.gate.inputLabel}
                 </label>
+
+                <div className="mb-2 flex justify-center">
+                  <span className="inline-block rounded-md border border-[#C89B3C]/65 bg-[#FFFDF8] px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#5C1020] shadow-2xs">
+                    mayank
+                  </span>
+                </div>
 
                 <motion.div
                   key={shakeKey}

@@ -23,8 +23,8 @@ export function lookupGuest(rawCode) {
 
   return {
     code,
-    names: entry.names || code,
-    greeting: entry.greeting || `Hi ${entry.names || code}, you are cordially invited!`,
+    names: entry.names || 'Dear Guest',
+    greeting: entry.greeting || 'Hi! You & your family are cordially invited!',
   };
 }
 

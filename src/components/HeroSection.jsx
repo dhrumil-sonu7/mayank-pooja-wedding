@@ -107,10 +107,10 @@ export default function HeroSection({ guest, onReplayWelcome }) {
   const cardY = useTransform(smoothScroll, [0, 1], [0, -40]);
   const cardOpacity = useTransform(smoothScroll, [0, 0.85, 1], [1, 0.85, 0.45]);
 
-  const brideX = useTransform(smoothScroll, [0, 1], [0, -56]);
-  const brideRotate = useTransform(smoothScroll, [0, 1], [0, -6]);
-  const groomX = useTransform(smoothScroll, [0, 1], [0, 56]);
-  const groomRotate = useTransform(smoothScroll, [0, 1], [0, 6]);
+  const leftColX = useTransform(smoothScroll, [0, 1], [0, -56]);
+  const leftColRotate = useTransform(smoothScroll, [0, 1], [0, -6]);
+  const rightColX = useTransform(smoothScroll, [0, 1], [0, 56]);
+  const rightColRotate = useTransform(smoothScroll, [0, 1], [0, 6]);
   const coupleZoom = useTransform(smoothScroll, [0, 1], [1, 1.08]);
   const heroMandalaRotate = useTransform(smoothScroll, [0, 1], [0, 180]);
 
@@ -179,10 +179,7 @@ export default function HeroSection({ guest, onReplayWelcome }) {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-[#C89B3C]/70 bg-[#FFFDF8]/95 px-4 py-1.5 text-sm font-medium text-[#4A0D18] shadow-sm">
             <Sparkles className="w-4 h-4 text-[#C89B3C]" aria-hidden="true" />
-            <span>
-              {t.hero.warmestWelcome}{' '}
-              <strong className="font-semibold text-[#3D0813]">{guest.names}</strong>
-            </span>
+            <span className="font-semibold text-[#3D0813]">{t.hero.warmestWelcome}</span>
           </div>
 
           <button
@@ -243,63 +240,14 @@ export default function HeroSection({ guest, onReplayWelcome }) {
 
               <GoldDivider className="my-5" />
 
-              {/* Bride & Groom Real Portraits + Names with Scroll Parallax */}
+              {/* Groom & Bride Real Portraits + Names with Scroll Parallax */}
               <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-5 mt-3">
-                {/* Bride Column */}
+                {/* Groom Column */}
                 <motion.div
-                  style={{ x: brideX, rotate: brideRotate }}
+                  style={{ x: leftColX, rotate: leftColRotate }}
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.75, delay: 0.2 }}
-                  className="flex flex-col items-center"
-                >
-                  <div className="relative w-40 h-48 sm:w-44 sm:h-52 rounded-t-[90px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#F4D88A] via-[#C89B3C] to-[#8C6219] shadow-[0_14px_30px_rgba(58,8,18,0.22)]">
-                    <div className="w-full h-full rounded-t-[84px] rounded-b-xl overflow-hidden bg-[#4A0D18]">
-                      <img
-                        src={bridePhoto}
-                        alt={t.hero.brideName}
-                        style={{
-                          objectPosition: '50% 62%',
-                          transform: 'scale(1.38)',
-                          transformOrigin: '68% 52%',
-                        }}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                  <h1
-                    className={`mt-2 gold-shimmer-text leading-[1.28] px-4 pt-1.5 pb-1 ${
-                      lang === 'en'
-                        ? 'font-script text-5xl sm:text-5xl'
-                        : 'font-serif-royal text-3xl sm:text-4xl font-bold'
-                    }`}
-                  >
-                    {t.hero.brideName}
-                  </h1>
-                  <p className="mt-1 font-serif-royal text-sm sm:text-base font-semibold text-[#4A1C24] bg-[#FFFDF8]/75 rounded-lg px-2.5 py-0.5">
-                    {t.hero.brideParents}
-                  </p>
-                </motion.div>
-
-                {/* Center "Weds" Crest */}
-                <div className="flex flex-col items-center justify-center">
-                  <motion.div
-                    animate={{ scale: [1, 1.09, 1], rotate: [0, 4, 0, -4, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border-2 border-[#E8C97A] bg-gradient-to-br from-[#5C1020] to-[#32060F] text-[#F4D88A] shadow-lg"
-                  >
-                    <span className="font-serif-royal italic text-lg sm:text-xl font-semibold">
-                      {t.hero.weds}
-                    </span>
-                  </motion.div>
-                </div>
-
-                {/* Groom Column */}
-                <motion.div
-                  style={{ x: groomX, rotate: groomRotate }}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.75, delay: 0.25 }}
                   className="flex flex-col items-center"
                 >
                   <div className="relative w-40 h-48 sm:w-44 sm:h-52 rounded-t-[90px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#F4D88A] via-[#C89B3C] to-[#8C6219] shadow-[0_14px_30px_rgba(58,8,18,0.22)]">
@@ -316,7 +264,7 @@ export default function HeroSection({ guest, onReplayWelcome }) {
                       />
                     </div>
                   </div>
-                  <h2
+                  <h1
                     className={`mt-2 gold-shimmer-text leading-[1.28] px-4 pt-1.5 pb-1 ${
                       lang === 'en'
                         ? 'font-script text-5xl sm:text-5xl'
@@ -324,9 +272,58 @@ export default function HeroSection({ guest, onReplayWelcome }) {
                     }`}
                   >
                     {t.hero.groomName}
-                  </h2>
+                  </h1>
                   <p className="mt-1 font-serif-royal text-sm sm:text-base font-semibold text-[#4A1C24] bg-[#FFFDF8]/75 rounded-lg px-2.5 py-0.5">
                     {t.hero.groomParents}
+                  </p>
+                </motion.div>
+
+                {/* Center "Weds" Crest */}
+                <div className="flex flex-col items-center justify-center">
+                  <motion.div
+                    animate={{ scale: [1, 1.09, 1], rotate: [0, 4, 0, -4, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                    className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border-2 border-[#E8C97A] bg-gradient-to-br from-[#5C1020] to-[#32060F] text-[#F4D88A] shadow-lg"
+                  >
+                    <span className="font-serif-royal italic text-lg sm:text-xl font-semibold">
+                      {t.hero.weds}
+                    </span>
+                  </motion.div>
+                </div>
+
+                {/* Bride Column */}
+                <motion.div
+                  style={{ x: rightColX, rotate: rightColRotate }}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.75, delay: 0.25 }}
+                  className="flex flex-col items-center"
+                >
+                  <div className="relative w-40 h-48 sm:w-44 sm:h-52 rounded-t-[90px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#F4D88A] via-[#C89B3C] to-[#8C6219] shadow-[0_14px_30px_rgba(58,8,18,0.22)]">
+                    <div className="w-full h-full rounded-t-[84px] rounded-b-xl overflow-hidden bg-[#4A0D18]">
+                      <img
+                        src={bridePhoto}
+                        alt={t.hero.brideName}
+                        style={{
+                          objectPosition: '50% 62%',
+                          transform: 'scale(1.38)',
+                          transformOrigin: '68% 52%',
+                        }}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <h2
+                    className={`mt-2 gold-shimmer-text leading-[1.28] px-4 pt-1.5 pb-1 ${
+                      lang === 'en'
+                        ? 'font-script text-5xl sm:text-5xl'
+                        : 'font-serif-royal text-3xl sm:text-4xl font-bold'
+                    }`}
+                  >
+                    {t.hero.brideName}
+                  </h2>
+                  <p className="mt-1 font-serif-royal text-sm sm:text-base font-semibold text-[#4A1C24] bg-[#FFFDF8]/75 rounded-lg px-2.5 py-0.5">
+                    {t.hero.brideParents}
                   </p>
                 </motion.div>
               </div>
@@ -350,7 +347,7 @@ export default function HeroSection({ guest, onReplayWelcome }) {
                       <motion.div style={{ scale: coupleZoom }} className="w-full h-full">
                         <img
                           src={couplePhoto}
-                          alt="Pooja & Mayank together"
+                          alt="Mayank & Pooja together"
                           style={{
                             objectPosition: '50% 58%',
                             transform: 'scale(1.3)',

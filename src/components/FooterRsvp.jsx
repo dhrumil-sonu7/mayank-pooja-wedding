@@ -19,8 +19,8 @@ export default function FooterRsvp({ guest }) {
   const y = useTransform(smoothProgress, [0, 1], [48, 0]);
   const opacity = useTransform(smoothProgress, [0, 0.3, 1], [0.35, 0.94, 1]);
 
-  const prefilledMessage = tr.whatsappMessage(guest.names);
-  const whatsappUrl = `https://wa.me/917043611905?text=${encodeURIComponent(prefilledMessage)}`;
+  const prefilledMessage = tr.whatsappMessage();
+  const whatsappUrl = `https://wa.me/919427713413?text=${encodeURIComponent(prefilledMessage)}`;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -80,11 +80,11 @@ export default function FooterRsvp({ guest }) {
                 {tr.contactName}
               </p>
               <a
-                href="tel:+917043611905"
+                href="tel:+919427713413"
                 className="mt-1 inline-flex items-center gap-2 text-base sm:text-lg font-medium text-[#E8C97A] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C97A] rounded"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
-                <span>+91 7043611905</span>
+                <span>+91 94277 13413</span>
               </a>
 
               <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -101,7 +101,7 @@ export default function FooterRsvp({ guest }) {
                 </motion.a>
 
                 <a
-                  href="tel:+917043611905"
+                  href="tel:+919427713413"
                   className="cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8C97A]/65 px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#FAF4E8] hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C97A]"
                 >
                   <Phone className="w-4 h-4 text-[#E8C97A]" aria-hidden="true" />
