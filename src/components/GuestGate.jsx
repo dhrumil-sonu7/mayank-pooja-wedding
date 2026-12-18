@@ -323,12 +323,6 @@ export default function GuestGate({ initialCode = '', initialError = '', onPrepa
                   {t.gate.inputLabel}
                 </label>
 
-                <div className="mb-2 flex justify-center">
-                  <span className="inline-block rounded-md border border-[#C89B3C]/65 bg-[#FFFDF8] px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#5C1020] shadow-2xs">
-                    mayank
-                  </span>
-                </div>
-
                 <motion.div
                   key={shakeKey}
                   animate={shakeKey > 0 ? { x: [0, -8, 8, -5, 5, 0] } : {}}

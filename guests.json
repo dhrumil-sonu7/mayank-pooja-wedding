@@ -2,5 +2,13 @@
   "mayank": {
     "names": "Dear Guest",
     "greeting": "Hi! You & your family are cordially invited!"
+  },
+  "shah": {
+    "names": "Shah Family",
+    "greeting": "Warmest greetings Shah Family, you are cordially invited!"
+  },
+  "chokshi": {
+    "names": "Chokshi Family",
+    "greeting": "Warmest greetings Chokshi Family, you are cordially invited!"
   }
 }

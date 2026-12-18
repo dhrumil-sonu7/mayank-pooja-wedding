@@ -14,11 +14,11 @@ export const TRANSLATIONS = {
       joiner: '&',
       groomShort: 'Mayank',
       datePlace: '14th – 17th February 2027 · Vadodara & Gandhinagar',
-      inputLabel: 'Enter Invite Code',
+      inputLabel: 'Enter Your Invite Code',
       placeholder: '',
-      hint: 'Enter the lowercase code "mayank" above to open the invitation.',
-      emptyError: 'Please enter the invite code "mayank".',
-      notFoundError: 'Invite code not recognized. Please enter "mayank" in lowercase and try again.',
+      hint: 'All invite codes are strictly lowercase.',
+      emptyError: 'Please enter your lowercase invite code.',
+      notFoundError: 'We could not find that invite code. Please check your lowercase code and try again.',
       unlockBtn: 'Welcome to the Celebrations',
     },
     welcome: {
@@ -34,6 +34,7 @@ export const TRANSLATIONS = {
     },
     hero: {
       warmestWelcome: 'Warmest Welcome to You & Your Family',
+      warmestWelcomePersonal: 'Warmest Welcome,',
       replayWelcome: 'Replay Welcome',
       crestTitle: '✦  Shubh Vivah Invitation  ✦',
       hosts: 'Mrs. Swati Chokshi & Mr. Parimal Chokshi',
@@ -282,11 +283,11 @@ export const TRANSLATIONS = {
       joiner: 'અને',
       groomShort: 'મયંક',
       datePlace: '૧૪ – ૧૭ ફેબ્રુઆરી ૨૦૨૭ · વડોદરા અને ગાંધીનગર',
-      inputLabel: 'ઇન્વાઇટ કોડ દાખલ કરો',
+      inputLabel: 'આપનો ઇન્વાઇટ કોડ દાખલ કરો',
       placeholder: '',
-      hint: 'આમંત્રણ ખોલવા માટે ઉપર નાના અંગ્રેજી અક્ષરોમાં "mayank" દાખલ કરો.',
-      emptyError: 'કૃપા કરીને ઇન્વાઇટ કોડ "mayank" દાખલ કરો.',
-      notFoundError: 'આ ઇન્વાઇટ કોડ માન્ય નથી. કૃપા કરીને નાના અક્ષરોમાં "mayank" દાખલ કરી ફરી પ્રયાસ કરો.',
+      hint: 'બધા ઇન્વાઇટ કોડ ફક્ત નાના અંગ્રેજી અક્ષરોમાં (lowercase) છે.',
+      emptyError: 'કૃપા કરીને આપનો નાના અક્ષરોમાં ઇન્વાઇટ કોડ દાખલ કરો.',
+      notFoundError: 'આ ઇન્વાઇટ કોડ મળ્યો નથી. કૃપા કરીને આપનો સાચો નાના અક્ષરોનો કોડ તપાસી ફરી પ્રયાસ કરો.',
       unlockBtn: 'શુભ ઉત્સવમાં આપનું સ્વાગત છે',
     },
     welcome: {
@@ -294,7 +295,10 @@ export const TRANSLATIONS = {
       subtitlePrefix: 'શુભ વિવાહ ઉત્સવમાં આપનું હાર્દિક સ્વાગત છે —',
       coupleShort: 'મયંક અને પૂજા',
       enterBtn: 'ઉત્સવમાં પ્રવેશ કરો',
-      greetingFor: () => 'નમસ્તે! આપનું અને આપના પરિવારનું સ્નેહભર્યું આમંત્રણ છે!',
+      greetingFor: (guest) =>
+        guest?.code && guest.code !== 'mayank'
+          ? `નમસ્તે ${guest.names}, આપનું સ્નેહભર્યું આમંત્રણ છે!`
+          : 'નમસ્તે! આપનું અને આપના પરિવારનું સ્નેહભર્યું આમંત્રણ છે!',
     },
     header: {
       ganesha: '|| શ્રી ગણેશાય નમઃ ||',
@@ -302,6 +306,7 @@ export const TRANSLATIONS = {
     },
     hero: {
       warmestWelcome: 'આપનું અને આપના પરિવારનું હાર્દિક સ્વાગત',
+      warmestWelcomePersonal: 'હાર્દિક સ્વાગત,',
       replayWelcome: 'સ્વાગત ફરી જુઓ',
       crestTitle: '✦  શુભ વિવાહ નિમંત્રણ  ✦',
       hosts: 'શ્રીમતી સ્વાતિબેન ચોકસી અને શ્રી પરિમલભાઈ ચોકસી',
@@ -551,11 +556,11 @@ export const TRANSLATIONS = {
       joiner: 'एवं',
       groomShort: 'मयंक',
       datePlace: '14 – 17 फरवरी 2027 · वडोदरा एवं गांधीनगर',
-      inputLabel: 'इनवाइट कोड दर्ज करें',
+      inputLabel: 'अपना इनवाइट कोड दर्ज करें',
       placeholder: '',
-      hint: 'निमंत्रण खोलने के लिए ऊपर छोटे अंग्रेजी अक्षरों में "mayank" दर्ज करें।',
-      emptyError: 'कृपया इनवाइट कोड "mayank" दर्ज करें।',
-      notFoundError: 'यह इनवाइट कोड मान्य नहीं है। कृपया छोटे अक्षरों में "mayank" दर्ज कर पुनः प्रयास करें।',
+      hint: 'सभी इनवाइट कोड केवल छोटे अंग्रेजी अक्षरों (lowercase) में हैं।',
+      emptyError: 'कृपया अपना छोटे अक्षरों वाला इनवाइट कोड दर्ज करें।',
+      notFoundError: 'यह इनवाइट कोड नहीं मिला। कृपया अपना सही छोटे अक्षरों का कोड जाँचकर पुनः प्रयास करें।',
       unlockBtn: 'शुभ उत्सव में आपका स्वागत है',
     },
     welcome: {
@@ -563,7 +568,10 @@ export const TRANSLATIONS = {
       subtitlePrefix: 'शुभ विवाह उत्सव में आपका हार्दिक स्वागत है —',
       coupleShort: 'मयंक और पूजा',
       enterBtn: 'उत्सव में प्रवेश करें',
-      greetingFor: () => 'नमस्ते! आपको एवं आपके परिवार को सस्नेह आमंत्रण है!',
+      greetingFor: (guest) =>
+        guest?.code && guest.code !== 'mayank'
+          ? `नमस्ते ${guest.names}, आपका स्नेहपूर्ण आमंत्रण है!`
+          : 'नमस्ते! आपको एवं आपके परिवार को सस्नेह आमंत्रण है!',
     },
     header: {
       ganesha: '|| श्री गणेशाय नमः ||',
@@ -571,6 +579,7 @@ export const TRANSLATIONS = {
     },
     hero: {
       warmestWelcome: 'आपका एवं आपके परिवार का हार्दिक स्वागत',
+      warmestWelcomePersonal: 'हार्दिक स्वागत,',
       replayWelcome: 'स्वागत फिर देखें',
       crestTitle: '✦  शुभ विवाह निमंत्रण  ✦',
       hosts: 'श्रीमती स्वाति चोकसी एवं श्री परिमल चोकसी',
