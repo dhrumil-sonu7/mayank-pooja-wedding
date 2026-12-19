@@ -15,7 +15,7 @@ const customCouplePhotos = import.meta.glob('../../assets/images/couple-photo.*'
 });
 const couplePhoto = Object.values(customCouplePhotos)[0] || couplePhotoDefault;
 
-const TARGET_DATE_MS = new Date('2027-02-15T18:30:00+05:30').getTime();
+const TARGET_DATE_MS = new Date('2027-02-17T19:00:00+05:30').getTime();
 
 function getTimeRemaining() {
   const diff = Math.max(0, TARGET_DATE_MS - Date.now());
@@ -513,7 +513,7 @@ export default function HeroSection({ guest, onReplayWelcome }) {
 
                 <button
                   type="button"
-                  onClick={() => scrollToSection('day-1', 64)}
+                  onClick={() => scrollToSection('day-3', 64)}
                   className="cursor-pointer touch-manipulation inline-flex flex-col items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A162A] hover:text-[#4A0D18] transition-colors"
                 >
                   <span>{t.hero.scrollPrompt}</span>
